@@ -18,7 +18,7 @@ function build(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*
  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=(y*cols+x)*4;
   const lum=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255; if(lum<0.04)continue;
   const v=Math.round(90+165*Math.pow(lum,.75));
-  pts.push({x:x/cols,y:y/rows,v,lum,ch:chars[(x*7+y*13)%chars.length],ph:Math.random()*6.28});}
+  pts.push({x:x/cols,y:y/rows,r:d[i],g:d[i+1],b:d[i+2],lum,ch:chars[(x*7+y*13)%chars.length],ph:Math.random()*6.28});}
 }
 img.onload=()=>{build();requestAnimationFrame(draw);};
 addEventListener('resize',build);
@@ -28,7 +28,7 @@ function draw(now){const t=now/1000;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
  for(const p of pts){const on=reveal*1.2-p.y; if(on<=0)continue;
   const tw=.85+.15*Math.sin(t*2+p.ph);
   const a=Math.min(1,on*3)*tw;
-  ctx.fillStyle=`rgba(${p.v},${p.v},${p.v},${a})`;
+  ctx.fillStyle=`rgba(${p.r},${p.g},${p.b},${a})`;
   ctx.fillText(p.ch,p.x*W,p.y*H);}
  requestAnimationFrame(draw);}
 </script></body></html>
